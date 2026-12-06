@@ -141,16 +141,9 @@ La colección externa incluye dibujos y fotografías con diferencias de fondo, e
 
 La CNN con dropout de 0,4 fue la configuración seleccionada porque obtuvo la menor pérdida entre las CNN empatadas en F1 macro de validación. En la prueba oficial superó a la CNN base y al MLP, alcanzó los dos indicadores del proyecto y reconoció correctamente las cinco vocales.
 
-La prueba externa delimitó el alcance de ese resultado. El modelo pasó de reconocer todas las imágenes oficiales a acertar 11 de 30 imágenes nuevas, con una tendencia a predecir O. Por ello, su desempeño respalda una demostración en condiciones similares a Sign Language MNIST. Para utilizarlo como herramienta educativa con fotografías de estudiantes, sería necesario evaluarlo con distintos participantes, fondos y condiciones de captura.
+La prueba externa delimitó el alcance de ese resultado. El modelo pasó de reconocer todas las imágenes oficiales a acertar 12 de 30 imágenes nuevas, con una tendencia a predecir O. Por ello, su desempeño respalda una demostración en condiciones similares a Sign Language MNIST. Para utilizarlo como herramienta educativa con fotografías de estudiantes, sería necesario evaluarlo con distintos participantes, fondos y condiciones de captura.
 
 El prototipo siempre devuelve una de las cinco vocales y su puntaje *softmax* no está calibrado como probabilidad de acierto. Además, los experimentos utilizaron una sola semilla y el conjunto oficial de prueba ya se había usado en evaluaciones anteriores del semestre. En este examen, la selección del modelo se realizó con la partición de validación.
-
-## 8. Cómo reproducir el proyecto
-
-1. Abrir `EFT_TLY1102_Vocales_ASL_Colab.ipynb` en Google Colab.
-2. Seleccionar **Entorno de ejecución → Ejecutar todas**.
-3. El notebook descarga los CSV públicos de Kaggle si faltan. También puede leer `sign_mnist_train.csv` y `sign_mnist_test.csv` desde el directorio de trabajo, `data/` o `../data/`.
-4. Revisar la tabla de validación, las curvas de entrenamiento, las matrices de confusión y la demostración del prototipo. Las 30 imágenes externas están incluidas en el notebook y aparecen en la galería final.
 
 Los resultados del informe corresponden a la ejecución de referencia guardada en el notebook, realizada con Python 3.12, TensorFlow 2.18 y semilla 1102. Cada ejecución vuelve a entrenar los modelos y calcula sus propias métricas. Durante el proceso se generan los modelos, figuras y archivos de evidencia indicados en el anexo.
 
