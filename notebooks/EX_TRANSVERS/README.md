@@ -80,21 +80,23 @@ Para estudiar el dropout se cambió únicamente su tasa dentro de la misma CNN. 
 
 ### Resultados de validación
 
-| Experimento | F1 macro de validación | Pérdida de validación con los pesos restaurados | Mejor época / épocas ejecutadas |
+### Resultados de validación
+
+| Experimento | F1 macro de validación | Pérdida de validación (redondeada) | Mejor época / épocas ejecutadas |
 |---|---:|---:|---:|
-| MLP | 99,74 % | 0,034352 | 17 / 18 |
-| CNN base | 100 % | 0,000619 | 18 / 18 |
-| CNN con dropout de 0,2 | 100 % | 0,000622 | 12 / 15 |
-| **CNN con dropout de 0,4** | **100 %** | **0,000231** | **18 / 18** |
-| CNN con traslación | 100 % | 0,000324 | 17 / 18 |
+| MLP | 99,74 % | 0,0344 | 17 / 18 |
+| CNN base | 100 % | 0,0006 | 18 / 18 |
+| CNN con dropout de 0,2 | 100 % | 0,0003 | 16 / 18 |
+| **CNN con dropout de 0,4** | **100 %** | **0,0002** | **17 / 18** |
+| CNN con traslación | 100 % | 0,0003 | 17 / 18 |
 
 ### ¿Por qué se seleccionó la CNN con dropout de 0,4?
 
-El criterio definido antes de evaluar la prueba oficial consistió en **maximizar el F1 macro de validación** y, en caso de empate, **escoger el modelo con menor pérdida de validación**.
+Antes de evaluar la prueba oficial se definió como criterio principal el **mayor F1 macro de validación**. En caso de empate, se escogería la configuración con **menor pérdida de validación**.
 
-Las cuatro CNN acertaron todas las imágenes de validación, por lo que obtuvieron el mismo F1 macro. Aun cuando dos modelos predicen la misma vocal, pueden asignar distintos puntajes a la clase correcta. La pérdida permite distinguir esa diferencia. La CNN con dropout de 0,4 obtuvo la menor pérdida, **0,000231**, y quedó seleccionada para el prototipo.
+Las cuatro CNN clasificaron correctamente todas las imágenes de validación, por lo que empataron con un F1 macro del 100 %. Aunque predijeron las mismas vocales, asignaron distintos puntajes a la clase correcta. La CNN con dropout de 0,4 obtuvo la menor pérdida de validación, aproximadamente **0,0002**, y quedó seleccionada para el prototipo.
 
-Las curvas del notebook permiten revisar cómo evolucionó cada configuración. Por ejemplo, la CNN con dropout de 0,2 alcanzó su menor pérdida en la época 12. Después de tres épocas sin mejora, el entrenamiento se detuvo y se recuperaron los pesos de esa época.
+Las curvas muestran que la CNN con dropout de 0,4 alcanzó su menor pérdida de validación en la **época 17 de 18**. Al finalizar el entrenamiento, se restauraron los pesos de esa época para evaluar el modelo.
 
 ## 5. Evaluación sobre la prueba oficial
 
@@ -129,11 +131,14 @@ Después se pasaron por el mismo modelo **30 fotografías e ilustraciones extern
 | Resultado del modelo seleccionado | Prueba oficial | Imágenes externas |
 |---|---:|---:|
 | Aciertos | 1.629 de 1.629 | 11 de 30 |
-| Accuracy | 100 % | 36,7 % |
-| F1 macro | 100 % | 27,0 % |
+| Accuracy | 100 % | 36,7 % || Resultado del modelo seleccionado | Prueba oficial | Imágenes externas |
+|---|---:|---:|
+| Aciertos | 1.629 de 1.629 | 12 de 30 |
+| Accuracy | 100 % | 40,0 % |
+| F1 macro | 100 % | 31,0 % |
 | Recall mínimo por vocal | 100 % | 0 % |
 
-En las imágenes externas, el modelo acertó **0 de 8 A, 0 de 6 E, 3 de 4 I, 7 de 7 O y 1 de 5 U**. Aunque reconoció las siete O, predijo esa vocal 20 veces. Por ello, su recall para O fue del **100 %** y su precisión fue del **35 %**.
+En las imágenes externas, el modelo acertó **0 de 8 A, 0 de 6 E, 3 de 4 I, 7 de 7 O y 2 de 5 U**. Reconoció las siete imágenes cuya vocal real era O, por lo que el recall de esa vocal fue del **100 %**. Sin embargo, predijo O en **18 ocasiones**: siete predicciones fueron correctas y las otras once correspondían a vocales distintas. Por eso, la precisión de O fue del **38,9 %** (7 de 18).
 
 La colección externa incluye dibujos y fotografías con diferencias de fondo, encuadre y tamaño de la mano. Al reducir cada imagen a 28 × 28 píxeles, algunos detalles de los dedos pueden perderse. Estas diferencias son una explicación posible de la caída observada. Las 30 imágenes permiten describir el comportamiento del prototipo en esta colección, pero no aislar la causa de cada error.
 
@@ -158,4 +163,4 @@ Los resultados del informe corresponden a la ejecución de referencia guardada e
 | Selección del modelo | Aplicar el criterio de mayor F1 macro y usar la menor pérdida de validación para resolver el empate. | Se seleccionó `CNN_d40`. La decisión y el orden de las clases se guardaron en `seleccion.json`. |
 | Evaluación y análisis de errores | Comparar los tres finalistas y revisar métricas por vocal, matrices, brillo y mapas de activación. | La CNN seleccionada corrigió los 14 errores de la base. Evidencias en `por_vocal.csv`, `auditoria.csv` y `explicacion.png`. |
 | Verificación del prototipo | Guardar y recargar el modelo para realizar predicciones desde archivos de imagen. | Se comprobó que reprodujera las predicciones de prueba después de la recarga. La demostración está en la sección 6 del notebook. |
-| Prueba con imágenes externas | Aplicar el modelo seleccionado a 30 imágenes nuevas y registrar la predicción de cada una. | Se obtuvieron 11 aciertos y un F1 macro del 27,0 %. Las predicciones se encuentran en `predicciones_externas.csv` y en la galería final del notebook. |
+| Prueba con imágenes externas | Aplicar el modelo seleccionado a 30 imágenes nuevas y registrar la predicción de cada una. | Se obtuvieron 12 aciertos de 30, un accuracy de 40,0 % y un F1 macro de 31,0 %. Las predicciones se encuentran en `predicciones_externas.csv` y en la galería final del notebook. |
