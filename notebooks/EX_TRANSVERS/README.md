@@ -1,7 +1,6 @@
 # Reconocimiento de cinco vocales del alfabeto manual estadounidense
 
 **Asignatura:** TLY1102 · Técnicas Avanzadas de Machine Learning I  
-**Evaluación:** Examen Final Transversal  
 **Autor:** Carlos Navarrete  
 **Notebook:** `EFT_TLY1102_Vocales_ASL_Carlos_Navarrete.ipynb`
 
